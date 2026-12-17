@@ -136,7 +136,13 @@ export default function HomePage() {
         </section>
 
         <footer className="footer">
-          <span>© {new Date().getFullYear()} VidParse · 仅供个人学习与内容备份使用</span>
+          <span>
+            © {new Date().getFullYear()} VidParse · 仅供个人学习与内容备份使用
+            <span className="footer-links">
+              <a href="#how">使用说明</a>
+              <a href="#faq">常见问题</a>
+            </span>
+          </span>
           <span>
             请遵守各平台用户协议与著作权法，不要用于商业传播 ·{' '}
             <a href="/api/health" target="_blank" rel="noreferrer">

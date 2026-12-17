@@ -148,7 +148,6 @@ export function mapKuaishouPhoto(photo: AnyRecord, client: AnyRecord, sourceUrl:
       id: 'photo-url',
       kind: 'video',
       label: '原始画质 无水印',
-      detail: 'photoUrl',
       ext: guessExt(url, 'mp4'),
       url,
     })

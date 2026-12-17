@@ -20,7 +20,7 @@ interface HistoryItem {
 }
 
 const HISTORY_KEY = 'vidparse:history'
-const SAMPLE = 'https://www.bilibili.com/video/BV1GJ411x7h7'
+const SAMPLE = 'https://v.kuaishou.com/KZQGLeb1'
 
 /** 浏览器端 base64url，交给 /api/download 解码 */
 function encodeTarget(url: string): string {
@@ -153,7 +153,7 @@ export default function Parser() {
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.nativeEvent.isComposing) void runParse()
             }}
-            placeholder="粘贴视频链接或整段分享文案，例如 https://v.douyin.com/xxxxx/"
+            placeholder="粘贴分享链接或整段文案"
             spellCheck={false}
             aria-label="视频链接"
           />
@@ -287,13 +287,13 @@ export default function Parser() {
                     }}
                   />
                 ) : null}
-                <span>{result.author?.name ?? '未知作者'}</span>
+                {result.author?.name && result.author.name !== '未知作者' ? <span>{result.author.name}</span> : null}
                 {result.images?.length ? <span>· {result.images.length} 张图</span> : null}
               </div>
 
-              {result.stats?.length ? (
+              {(result.stats ?? []).some((stat) => Number(stat.value) > 0) ? (
                 <div className="stats">
-                  {result.stats.map((stat) => (
+                  {result.stats?.filter((stat) => Number(stat.value) > 0).map((stat) => (
                     <span key={stat.label}>
                       {stat.label}
                       <b>{formatCount(stat.value)}</b>
@@ -309,16 +309,22 @@ export default function Parser() {
               <div className="section-title">可下载资源</div>
               {videoVariants.map((variant) => (
                 <div className="variant" key={variant.id}>
-                  <span className="variant-label">{variant.label}</span>
-                  {variant.detail ? <span className="variant-detail">{variant.detail}</span> : <span className="variant-detail" />}
-                  {variant.needsMerge && <span className="merge-flag">需合并</span>}
-                  {variant.size ? <span className="variant-size">{formatSize(variant.size)}</span> : null}
-                  <button type="button" className="mini-btn" onClick={() => copyLink(variant.url)}>
-                    复制直链
-                  </button>
-                  <a className="mini-btn primary" href={downloadHref(variant, result)}>
-                    下载
-                  </a>
+                  <div className="variant-main">
+                    <span className="variant-label">
+                      {variant.label}
+                      {variant.needsMerge ? <span className="merge-flag">需合并</span> : null}
+                    </span>
+                    {variant.detail ? <span className="variant-detail">{variant.detail}</span> : null}
+                  </div>
+                  <div className="variant-actions">
+                    {variant.size ? <span className="variant-size">{formatSize(variant.size)}</span> : null}
+                    <button type="button" className="mini-btn" onClick={() => copyLink(variant.url)}>
+                      复制直链
+                    </button>
+                    <a className="mini-btn primary" href={downloadHref(variant, result)}>
+                      下载
+                    </a>
+                  </div>
                 </div>
               ))}
             </>
