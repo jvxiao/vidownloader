@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.log
+.DS_Store
+next-env.d.ts
+.vitest
+
+# 本地下载的成品视频（含版权素材，不进仓库）
+downloads
+*.tsbuildinfo
