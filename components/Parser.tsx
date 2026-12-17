@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   VISIBLE_PLATFORM_GROUPS,
   VISIBLE_PLATFORM_RULES,
@@ -44,6 +44,7 @@ export default function Parser() {
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null)
   const [history, setHistory] = useState<HistoryItem[]>([])
   const [toast, setToast] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     try {
@@ -114,6 +115,14 @@ export default function Parser() {
     }
   }
 
+  const clearInput = useCallback(() => {
+    setInput('')
+    setError(null)
+    setResult(null)
+    setToast('')
+    inputRef.current?.focus()
+  }, [])
+
   async function pasteFromClipboard() {
     try {
       const text = await navigator.clipboard.readText()
@@ -144,6 +153,7 @@ export default function Parser() {
       <div className="parse-box">
         <div className="paste-wrap">
           <input
+            ref={inputRef}
             type="text"
             value={input}
             onChange={(event) => {
@@ -157,6 +167,19 @@ export default function Parser() {
             spellCheck={false}
             aria-label="视频链接"
           />
+          {input ? (
+            <button type="button" className="clear-btn" onClick={clearInput} aria-label="清空输入" title="清空">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          ) : null}
           <button type="button" className="icon-btn" onClick={pasteFromClipboard}>
             粘贴
           </button>

@@ -195,6 +195,39 @@ a {
   color: var(--faint);
 }
 
+.clear-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* 视觉上只有 26px，命中区向外扩到 42px，手指压偏一点也点得中 */
+.clear-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+}
+
+.clear-btn:active {
+  transform: scale(0.94);
+}
+
 .icon-btn {
   background: transparent;
   border: none;
@@ -908,6 +941,12 @@ a {
     height: 40px;
     padding: 0 12px;
     font-size: 13px;
+  }
+
+  .clear-btn {
+    width: 28px;
+    height: 28px;
+    margin: 0 2px 0 0;
   }
 
   .parse-actions {
